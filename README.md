@@ -11,7 +11,7 @@
 
 示例仅用于展示格式，尚未收录任何插件。请勿将示例的哈希用作实际文件哈希。
 
-已登记的官方 RecycleBin 和 MemoryCleaner 版本由 `sync-releases.yml` 每六小时检查一次，也可手动运行工作流。它下载新 Release 的 DLL，验证指定发布工作流与标签的来源证明，计算大小和 SHA-256，运行索引检查并创建待审核 PR。已有待审核的自动更新 PR 时不重复创建。合并 PR 后市场才会更新。
+已登记的官方 RecycleBin 和 MemoryCleaner 版本由 `sync-releases.yml` 每六小时检查一次，也可手动运行工作流。它下载新 Release 的 DLL 和清单 JSON，验证两者的发布工作流与标签来源证明，核对清单内的 DLL 哈希和大小，再读取宿主版本及平台声明。已有待审核的自动更新 PR 时不重复创建。合并 PR 后市场才会更新。早期没有 JSON 的已知版本使用脚本中逐版本核对的兼容记录，其他版本缺少证明时停止同步。
 
 仓库的 Actions 设置需要允许 GitHub Actions 创建 PR。工作流使用内置 `GITHUB_TOKEN`，无需跨仓库写入权限。首次收录其他插件仍需维护者添加元数据和可信发布规则。
 
@@ -23,7 +23,7 @@ Windows 可通过 `Get-FileHash ./Plugin.dll -Algorithm SHA256` 获取哈希。�
 - `id` 与插件模块 Id 一致，保持稳定，大小写不区分。
 - `repository` 为作者的 GitHub 仓库地址，下载地址必须指向该仓库的 Release 资产。
 - `version` 使用三段版本号，可附预发布后缀。每个插件内版本唯一。
-- `minHostApi` 为最低宿主协议版本。当前模板使用 5。
+- `minHostApi` 为最低宿主协议版本。当前模板使用 10。
 - `platforms` 为 `["portable"]` 或由 `windows`、`linux`、`macos` 组成的数组。
 - `url` 指向固定 Release 标签下的 DLL。必须记录实际文件的 `sha256` 和 `size`。
 
