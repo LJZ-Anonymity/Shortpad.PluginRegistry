@@ -25,6 +25,16 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "1.0.1",
+          "minHostApi": 5,
+          "platforms": [
+            "windows"
+          ],
+          "url": "https://github.com/LJZ-Anonymity/Shortpad.Plugins/releases/download/memorycleaner-v1.0.1/MemoryCleaner.dll",
+          "sha256": "3c49418a5d0c94b3479795d36615535ea3ea1a348373df7d06eef9bdcd9e9daf",
+          "size": 65024
+        },
+        {
           "minHostApi": 5,
           "size": 64512,
           "version": "1.0.0",
