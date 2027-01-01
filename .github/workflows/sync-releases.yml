@@ -1,0 +1,46 @@
+name: Propose release index updates
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: sync-plugin-releases
+  cancel-in-progress: false
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify releases and update index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/sync_releases.py
+          python tools/validate.py
+          python -m unittest discover -s tests
+      - name: Open review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.json; then exit 0; fi
+          if [ "$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("automation/plugin-index-"))] | length')" -gt 0 ]; then
+            echo "An index update PR is already awaiting review."
+            exit 0
+          fi
+          branch="automation/plugin-index-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add index.json
+          git commit -m "Update verified plugin releases"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Update verified plugin releases" \
+            --body "Automatically discovered release assets with verified build provenance. Please review before merging."

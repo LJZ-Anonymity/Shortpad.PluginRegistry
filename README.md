@@ -11,6 +11,10 @@
 
 示例仅用于展示格式，尚未收录任何插件。请勿将示例的哈希用作实际文件哈希。
 
+已登记的官方 RecycleBin 和 MemoryCleaner 版本由 `sync-releases.yml` 每六小时检查一次，也可手动运行工作流。它下载新 Release 的 DLL，验证指定发布工作流与标签的来源证明，计算大小和 SHA-256，运行索引检查并创建待审核 PR。已有待审核的自动更新 PR 时不重复创建。合并 PR 后市场才会更新。
+
+仓库的 Actions 设置需要允许 GitHub Actions 创建 PR。工作流使用内置 `GITHUB_TOKEN`，无需跨仓库写入权限。首次收录其他插件仍需维护者添加元数据和可信发布规则。
+
 Windows 可通过 `Get-FileHash ./Plugin.dll -Algorithm SHA256` 获取哈希。文件大小单位为字节。
 
 ## 索引协议
