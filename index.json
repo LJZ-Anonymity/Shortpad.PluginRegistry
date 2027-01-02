@@ -5,6 +5,16 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "1.0.1",
+          "minHostApi": 11,
+          "platforms": [
+            "windows"
+          ],
+          "url": "https://github.com/LJZ-Anonymity/Shortpad.Plugins/releases/download/recyclebin-v1.0.1/EmptytheRecycleBin.dll",
+          "sha256": "aef3668d737e3d7e1a60e46d9c9d5444d964b0f972763691cb07eaa52e49c5ee",
+          "size": 51712
+        },
+        {
           "minHostApi": 5,
           "size": 51712,
           "version": "1.0.0",
@@ -24,6 +34,16 @@
     {
       "license": "MIT",
       "versions": [
+        {
+          "version": "1.0.2",
+          "minHostApi": 11,
+          "platforms": [
+            "windows"
+          ],
+          "url": "https://github.com/LJZ-Anonymity/Shortpad.Plugins/releases/download/memorycleaner-v1.0.2/MemoryCleaner.dll",
+          "sha256": "533b69b63bbc5c3cf15b8e407a1b4bbd58cddba1c20301031c269cc06422313d",
+          "size": 65024
+        },
         {
           "version": "1.0.1",
           "minHostApi": 5,
